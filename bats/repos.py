@@ -23,8 +23,10 @@ REPOS = {
 
 TESTS_DIR = {
     "aardvark-dns": "test",
+    "bubblewrap": "tests",
     "buildah": "tests",
     "conmon": "test",
+    "docker-distribution": "tests/conformance",
     "netavark": "test",
     "podman": "test/system",
     "podman-tui": "test",
@@ -159,4 +161,6 @@ def get_url(package: str, version: str, test: str) -> str:
         github_org = "opencontainers"
     elif package == "containerd":
         github_org = "containerd"
+    elif package == "docker-distribution":
+        github_org, package = "distribution", "distribution"
     return f"https://github.com/{github_org}/{package}/blob/v{version}/test/{test}.bats"

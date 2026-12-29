@@ -23,7 +23,7 @@ from bats.requests import download_file, ping
 
 VERSION = "1.9"
 
-EXTRA = re.compile(r"-(container_host_)?[a-z]+_(rootless_)?(e2e|testsuite).*$")
+EXTRA = re.compile(r"-(container_host_)?[a-z_]+?_(rootless_)?(e2e|testsuite).*$")
 
 
 def scheme_url(url: str) -> str:
@@ -130,6 +130,7 @@ def print_job(job: Job, timing: bool = False, verbose: bool = False) -> None:
         .removeprefix("container_host_")
         .removesuffix("_crun")
         .removesuffix("_testsuite")
+        .replace("docker_distribution", "docker-distribution")
         .replace("_", "/"),
     )
     runtime = job.settings.get("OCI_RUNTIME", "")
